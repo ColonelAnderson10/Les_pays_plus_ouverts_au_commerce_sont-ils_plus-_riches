@@ -1,0 +1,183 @@
+pays,iso3c,region,income,annee,commerce_pib,pib_hab
+Albania,ALB,Europe & Central Asia,Upper middle income,2019,75.382128932689,5072.43648354739
+Algeria,DZA,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2019,46.5068426081672,4672.66408678635
+American Samoa,ASM,East Asia & Pacific,High income,2019,156.568778979907,12524.0160252283
+Angola,AGO,Sub-Saharan Africa,Lower middle income,2019,60.3713068739603,3105.59971242672
+Antigua and Barbuda,ATG,Latin America & Caribbean,High income,2019,137.537783631991,18525.2588907167
+Argentina,ARG,Latin America & Caribbean,Upper middle income,2019,32.6306150458499,12706.3978108968
+Armenia,ARM,Europe & Central Asia,Upper middle income,2019,97.847004865327,4343.45839583019
+Aruba,ABW,Latin America & Caribbean,High income,2019,137.923249273411,29700.3634670565
+Australia,AUS,East Asia & Pacific,High income,2019,46.0016827052171,59181.2997904131
+Austria,AUT,Europe & Central Asia,High income,2019,108.207284904426,46550.5622459492
+Azerbaijan,AZE,Europe & Central Asia,Upper middle income,2019,85.8181454084561,5346.95318604114
+"Bahamas, The",BHS,Latin America & Caribbean,High income,2019,68.7866234842208,31117.6299132391
+Bahrain,BHR,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,135.417543398211,24873.6640060134
+Bangladesh,BGD,South Asia,Lower middle income,2019,31.5780544912404,1564.20802445636
+Belarus,BLR,Europe & Central Asia,Upper middle income,2019,130.850406102184,6267.73508743505
+Belgium,BEL,Europe & Central Asia,High income,2019,165.46547893199,43006.4042308863
+Belize,BLZ,Latin America & Caribbean,Upper middle income,2019,102.441856907677,5864.14611827109
+Benin,BEN,Sub-Saharan Africa,Lower middle income,2019,63.68133231423,1114.17304526443
+Bermuda,BMU,North America,High income,2019,77.5601016506443,106709.881238843
+Bhutan,BTN,South Asia,Lower middle income,2019,76.1235167041505,3467.38598979356
+Bolivia,BOL,Latin America & Caribbean,Lower middle income,2019,45.8209732749024,3207.38695231128
+Bosnia and Herzegovina,BIH,Europe & Central Asia,Upper middle income,2019,94.516125154246,5583.29721276458
+Botswana,BWA,Sub-Saharan Africa,Upper middle income,2019,83.0929813601175,6951.73189051146
+Brazil,BRA,Latin America & Caribbean,Upper middle income,2019,28.8902578698964,8771.44051292177
+Brunei Darussalam,BRN,East Asia & Pacific,High income,2019,108.509658357959,29996.2407223175
+Bulgaria,BGR,Europe & Central Asia,High income,2019,125.260415075086,8626.5750265742
+Burkina Faso,BFA,Sub-Saharan Africa,Low income,2019,60.4086928753226,717.021595096634
+Cabo Verde,CPV,Sub-Saharan Africa,Upper middle income,2019,103.602656463726,4115.90283469406
+Cambodia,KHM,East Asia & Pacific,Lower middle income,2019,115.736679072448,2008.32094006706
+Cameroon,CMR,Sub-Saharan Africa,Lower middle income,2019,43.3785132480415,1470.31785276187
+Canada,CAN,North America,High income,2019,66.1713422730605,45100.336805859
+Cayman Islands,CYM,Latin America & Caribbean,High income,2019,114.838539695171,80714.5718222987
+Central African Republic,CAF,Sub-Saharan Africa,Low income,2019,50.0658000014868,401.82582161435
+Chad,TCD,Sub-Saharan Africa,Low income,2019,46.6777247152768,917.203710060136
+Chile,CHL,Latin America & Caribbean,High income,2019,57.6069157856537,13631.9284885172
+China,CHN,East Asia & Pacific,Upper middle income,2019,35.4544350281407,10356.2924890582
+Colombia,COL,Latin America & Caribbean,Upper middle income,2019,37.558533980839,6439.96359812647
+Comoros,COM,Sub-Saharan Africa,Lower middle income,2019,42.2680785350184,1389.36488014859
+"Congo, Dem. Rep.",COD,Sub-Saharan Africa,Low income,2019,60.9143523742792,482.524295129472
+"Congo, Rep.",COG,Sub-Saharan Africa,Lower middle income,2019,91.5757547930374,1885.51080877731
+Costa Rica,CRI,Latin America & Caribbean,High income,2019,65.4194732486775,12944.013449341
+Cote d'Ivoire,CIV,Sub-Saharan Africa,Lower middle income,2019,44.6604105830795,2093.09994335779
+Croatia,HRV,Europe & Central Asia,High income,2019,101.395111645358,14641.8735578488
+Cuba,CUB,Latin America & Caribbean,Upper middle income,2019,22.8208911354416,8124.75282059108
+Cyprus,CYP,Europe & Central Asia,High income,2019,150.50616312951001,28167.146484375
+Czechia,CZE,Europe & Central Asia,High income,2019,138.154609993871,20360.0599221814
+Denmark,DNK,Europe & Central Asia,High income,2019,111.891475065653,57114.6227336347
+Djibouti,DJI,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2019,320.93923036418,2781.94350113484
+Dominican Republic,DOM,Latin America & Caribbean,Upper middle income,2019,50.912982200697,8117.04639185786
+Ecuador,ECU,Latin America & Caribbean,Upper middle income,2019,48.0828494933307,5971.38938386723
+"Egypt, Arab Rep.",EGY,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2019,41.1240171551108,3701.2446344954
+El Salvador,SLV,Latin America & Caribbean,Upper middle income,2019,76.0420130991468,4143.11437097867
+Equatorial Guinea,GNQ,Sub-Saharan Africa,Upper middle income,2019,94.8787924253545,6018.12066321865
+Estonia,EST,Europe & Central Asia,High income,2019,140.352147998549,20579.8756732376
+Eswatini,SWZ,Sub-Saharan Africa,Lower middle income,2019,86.6407948477595,3759.67106964666
+Ethiopia,ETH,Sub-Saharan Africa,Low income,2019,28.8152939292608,744.702789740042
+Faroe Islands,FRO,Europe & Central Asia,High income,2019,108.623245950251,56031.6628701293
+Fiji,FJI,East Asia & Pacific,Upper middle income,2019,110.696192117501,5701.10434532357
+Finland,FIN,Europe & Central Asia,High income,2019,80.5641502947367,45898.5708448954
+France,FRA,Europe & Central Asia,High income,2019,66.4289607281749,38705.2072940618
+French Polynesia,PYF,East Asia & Pacific,High income,2019,63.3061124024003,21289.8751241139
+Gabon,GAB,Sub-Saharan Africa,Upper middle income,2019,73.4280894486644,6817.56879468764
+"Gambia, The",GMB,Sub-Saharan Africa,Low income,2019,55.9979116186993,682.797642940426
+Georgia,GEO,Europe & Central Asia,Upper middle income,2019,117.810080239714,4975.81148194814
+Germany,DEU,Europe & Central Asia,High income,2019,79.0732427175683,44235.2658954682
+Ghana,GHA,Sub-Saharan Africa,Lower middle income,2019,76.824802732152,1999.55372220211
+Greece,GRC,Europe & Central Asia,High income,2019,80.5900949510457,19216.6759579785
+Greenland,GRL,Europe & Central Asia,High income,2019,92.1907515607492,48170.7896955512
+Guam,GUM,East Asia & Pacific,High income,2019,78.0645161290323,36830.1264410973
+Guatemala,GTM,Latin America & Caribbean,Upper middle income,2019,45.5167341849579,4139.12206338632
+Guinea,GIN,Sub-Saharan Africa,Lower middle income,2019,78.4153132285974,926.42221954853
+Guinea-Bissau,GNB,Sub-Saharan Africa,Low income,2019,49.943905496502,706.298562874985
+Haiti,HTI,Latin America & Caribbean,Lower middle income,2019,44.5687187758294,1394.42114071112
+Honduras,HND,Latin America & Caribbean,Lower middle income,2019,99.4595352452417,2447.61649282181
+"Hong Kong SAR, China",HKG,East Asia & Pacific,High income,2019,353.743521139731,44195.2741142906
+Hungary,HUN,Europe & Central Asia,High income,2019,159.925556464831,15290.8085466331
+Iceland,ISL,Europe & Central Asia,High income,2019,83.7923659518443,57118.8452777198
+India,IND,South Asia,Lower middle income,2019,39.9054035306442,1936.03067741063
+Indonesia,IDN,East Asia & Pacific,Upper middle income,2019,37.6277775357108,3850.90321738979
+"Iran, Islamic Rep.",IRN,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2019,48.5917712137038,4952.45669081078
+Iraq,IRQ,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2019,68.9899384202806,4898.14897668582
+Ireland,IRL,Europe & Central Asia,High income,2019,257.652772910421,76485.635854651
+Israel,ISR,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,56.528161844782304,39322.038041422
+Italy,ITA,Europe & Central Asia,High income,2019,58.6941902594738,32180.4341017428
+Japan,JPN,East Asia & Pacific,High income,2019,34.3582972799989,36837.2583653113
+Kazakhstan,KAZ,Europe & Central Asia,Upper middle income,2019,64.8586165517565,10989.6840718388
+Kenya,KEN,Sub-Saharan Africa,Lower middle income,2019,31.759461841481,1645.70961777862
+Kiribati,KIR,East Asia & Pacific,Lower middle income,2019,98.3565819131955,1834.42627824847
+"Korea, Rep.",KOR,East Asia & Pacific,High income,2019,71.4470632403511,33496.3113815643
+Kosovo,XKX,Europe & Central Asia,Upper middle income,2019,85.7534085053482,4219.06495675744
+Kuwait,KWT,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,91.6857123895953,26580.2264741607
+Kyrgyz Republic,KGZ,Europe & Central Asia,Lower middle income,2019,94.4302823542939,1201.87701429721
+Latvia,LVA,Europe & Central Asia,High income,2019,125.29163170793,15328.3859933295
+Lebanon,LBN,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2019,62.98091601016,8064.04873416236
+Lesotho,LSO,Sub-Saharan Africa,Lower middle income,2019,140.51663349168,1040.99351014117
+Libya,LBY,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2019,78.9939691850138,8768.4104874586
+Lithuania,LTU,Europe & Central Asia,High income,2019,148.374996011818,17431.7239081591
+Luxembourg,LUX,Europe & Central Asia,High income,2019,382.66078058442,107591.899505248
+"Macao SAR, China",MAC,East Asia & Pacific,High income,2019,115.23129893555,75724.6078280261
+Madagascar,MDG,Sub-Saharan Africa,Low income,2019,62.6013230457128,467.27741349648
+Malawi,MWI,Sub-Saharan Africa,Low income,2019,44.1954524635798,569.866249371948
+Malaysia,MYS,East Asia & Pacific,Upper middle income,2019,123.028562027943,10902.9834855856
+Maldives,MDV,South Asia,Upper middle income,2019,137.125230875185,11194.9253748064
+Mali,MLI,Sub-Saharan Africa,Low income,2019,53.9987132798636,909.751069706998
+Malta,MLT,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,233.070440941958,29522.6480165028
+Marshall Islands,MHL,East Asia & Pacific,Upper middle income,2019,153.007728638901,5162.81500670348
+Mauritania,MRT,Sub-Saharan Africa,Lower middle income,2019,93.4866941351317,1609.15396170643
+Mauritius,MUS,Sub-Saharan Africa,Upper middle income,2019,127.940899064133,11111.3423669526
+Mexico,MEX,Latin America & Caribbean,Upper middle income,2019,77.4619722509459,10159.4448367696
+"Micronesia, Fed. Sts.",FSM,East Asia & Pacific,Upper middle income,2019,106.582278481013,3043.07718989012
+Moldova,MDA,Europe & Central Asia,Upper middle income,2019,87.6322371148906,3438.67732670712
+Mongolia,MNG,East Asia & Pacific,Upper middle income,2019,124.396514621165,4337.8167085432
+Montenegro,MNE,Europe & Central Asia,Upper middle income,2019,110.0161238696,7470.29237568568
+Morocco,MAR,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2019,75.9981158798422,3364.73950195313
+Mozambique,MOZ,Sub-Saharan Africa,Low income,2019,105.591171401921,617.13932000195
+Namibia,NAM,Sub-Saharan Africa,Lower middle income,2019,82.9011507426355,4243.09274481966
+Naoero,NRU,East Asia & Pacific,High income,2019,155.906685714286,7687.19643322519
+Nepal,NPL,South Asia,Lower middle income,2019,49.2495265869012,1077.11796498188
+Netherlands,NLD,Europe & Central Asia,High income,2019,160.676671884999,49254.024789064
+New Zealand,NZL,East Asia & Pacific,High income,2019,54.4612464097007,40615.7266946543
+Nicaragua,NIC,Latin America & Caribbean,Lower middle income,2019,94.0422159246213,2019.91518620044
+Niger,NER,Sub-Saharan Africa,Low income,2019,39.289303673296,526.60361746086
+North Macedonia,MKD,Europe & Central Asia,Upper middle income,2019,138.576231840539,5961.58475399191
+Northern Mariana Islands,MNP,East Asia & Pacific,High income,2019,104.749787955895,21451.4401636511
+Norway,NOR,Europe & Central Asia,High income,2019,68.880243105732,79937.5097885912
+Oman,OMN,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,86.4782010313236,18089.586668488
+Pakistan,PAK,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2019,28.9055769867032,1573.8330826937
+Palau,PLW,East Asia & Pacific,High income,2019,115.497705299446,15606.4827634374
+Panama,PAN,Latin America & Caribbean,High income,2019,80.4286505649569,15602.5315209709
+Paraguay,PRY,Latin America & Caribbean,Upper middle income,2019,71.2221617342433,6243.53620897773
+Peru,PER,Latin America & Caribbean,Upper middle income,2019,46.9435053754409,6626.26083494969
+Philippines,PHL,East Asia & Pacific,Upper middle income,2019,68.8418422595678,3575.88170922922
+Poland,POL,Europe & Central Asia,High income,2019,101.581033817373,15221.3090624454
+Portugal,PRT,Europe & Central Asia,High income,2019,86.7709889083586,21569.1874752919
+Puerto Rico (US),PRI,Latin America & Caribbean,High income,2019,107.571456836722,29185.0969964707
+Qatar,QAT,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,90.0463755485388,63430.4607609581
+Romania,ROU,Europe & Central Asia,High income,2019,84.9063630584793,11197.3162915853
+Russian Federation,RUS,Europe & Central Asia,High income,2019,49.2287536619033,9882.0244140625
+Rwanda,RWA,Sub-Saharan Africa,Low income,2019,48.892715033759,863.872077583172
+Samoa,WSM,East Asia & Pacific,Upper middle income,2019,83.3310795816457,4466.08075482035
+San Marino,SMR,Europe & Central Asia,High income,2019,307.264770546858,43525.4039798176
+Sao Tome and Principe,STP,Sub-Saharan Africa,Lower middle income,2019,67.5747989988655,1420.66008316091
+Saudi Arabia,SAU,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,56.7938204886513,24905.6697428558
+Senegal,SEN,Sub-Saharan Africa,Lower middle income,2019,64.2362506061005,1379.60875249843
+Serbia,SRB,Europe & Central Asia,Upper middle income,2019,107.577309546092,6870.75810896296
+Seychelles,SYC,Sub-Saharan Africa,High income,2019,173.407846880196,19481.6461053742
+Sierra Leone,SLE,Sub-Saharan Africa,Low income,2019,37.5619529967261,1046.96778078594
+Singapore,SGP,East Asia & Pacific,High income,2019,324.270088576625,61106.3119775351
+Slovak Republic,SVK,Europe & Central Asia,High income,2019,183.722608631236,18250.9802475637
+Slovenia,SVN,Europe & Central Asia,High income,2019,160.044275685249,23943.1800949889
+Solomon Islands,SLB,East Asia & Pacific,Lower middle income,2019,82.9985659020552,2043.09139778307
+"Somalia, Fed. Rep.",SOM,Sub-Saharan Africa,Low income,2019,70.2980591497227,494.444039712384
+South Africa,ZAF,Sub-Saharan Africa,Upper middle income,2019,53.8979964081406,6032.82972598668
+Spain,ESP,Europe & Central Asia,High income,2019,66.3662250440692,28301.4393949563
+Sri Lanka,LKA,South Asia,Upper middle income,2019,49.4255238852768,4455.78188788143
+Sudan,SDN,Sub-Saharan Africa,Low income,2019,26.1196204552625,1126.55297851563
+Sweden,SWE,Europe & Central Asia,High income,2019,92.7511390290561,53024.4099494317
+Switzerland,CHE,Europe & Central Asia,High income,2019,123.022509832864,88932.4119306425
+Syrian Arab Republic,SYR,"Middle East, North Africa, Afghanistan & Pakistan",Low income,2019,41.9994681765976,771.517948289192
+Tajikistan,TJK,Europe & Central Asia,Lower middle income,2019,56.0450159145896,1148.34676712493
+Tanzania,TZA,Sub-Saharan Africa,Lower middle income,2019,33.0185892502311,1051.7666015625
+Thailand,THA,East Asia & Pacific,Upper middle income,2019,109.689514715166,6434.53770518034
+Timor-Leste,TLS,East Asia & Pacific,Lower middle income,2019,70.6142440551536,1507.24748294374
+Togo,TGO,Sub-Saharan Africa,Lower middle income,2019,56.3398500747576,900.166602437871
+Tonga,TON,East Asia & Pacific,Upper middle income,2019,88.045385533046,4566.07508700721
+Tunisia,TUN,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2019,102.332614725789,4153.27978615515
+Turkiye,TUR,Europe & Central Asia,Upper middle income,2019,62.5784589326239,12238.2950220128
+Turkmenistan,TKM,Europe & Central Asia,Upper middle income,2019,37.6560517756178,6719.32320157703
+Uganda,UGA,Sub-Saharan Africa,Low income,2019,39.3610539647435,920.939101515671
+Ukraine,UKR,Europe & Central Asia,Upper middle income,2019,90.5112342910763,2398.07836914063
+United Arab Emirates,ARE,"Middle East, North Africa, Afghanistan & Pakistan",High income,2019,163.822149025614,43468.4534705013
+United Kingdom,GBR,Europe & Central Asia,High income,2019,65.0035664177054,47866.9140354078
+United States,USA,North America,High income,2019,26.2584806245428,61047.9648238812
+Uruguay,URY,Latin America & Caribbean,High income,2019,49.7448660724665,17758.4384273402
+Uzbekistan,UZB,Europe & Central Asia,Lower middle income,2019,62.3003782302878,3733.50435754861
+Vanuatu,VUT,East Asia & Pacific,Lower middle income,2019,85.2923789349229,3349.5593410421
+"Venezuela, RB",VEN,Latin America & Caribbean,Lower middle income,2019,58.1288399985284,1759.05547364548
+Viet Nam,VNM,East Asia & Pacific,Upper middle income,2019,164.704215031408,3241.07648966529
+Virgin Islands (U.S.),VIR,Latin America & Caribbean,High income,2019,155.4234409124,36309.7438446842
+West Bank and Gaza,PSE,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2019,68.9934922812035,3378.4346209191
+Zambia,ZMB,Sub-Saharan Africa,Lower middle income,2019,68.791204936096,1301.18132976178
+Zimbabwe,ZWE,Sub-Saharan Africa,Lower middle income,2019,36.5178684980287,1357.53087818754

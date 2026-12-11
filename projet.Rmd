@@ -1,0 +1,148 @@
+---
+title: "Les pays plus ouverts au commerce sont-ils plus riches?"
+subtitle: "Projet de session, POL-6078 : Outils numériques en sciences sociales"
+author: "Charles-Olivier Côté"
+date: "Décembre 2026"
+lang: fr
+bibliography: references.bib
+link-citations: true
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    code_folding: hide
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(dplyr)
+library(readr)
+library(ggplot2)
+```
+
+<!-- Rendu (depuis la racine du dépôt) : rmarkdown::render("projet_session/projet.Rmd")
+     Les chemins ci-dessous sont relatifs au dossier projet_session/. -->
+
+# 1. Question de recherche et hypothèse
+
+## Introduction
+
+Pour ce projet, j'ai décidé de choisir le sujet du commerce. Le débat en économie est ancien et, encore aujourd'hui, le débat perdure sur la question suivante : est-ce que le commerce enrichit les pays ? Avec le retour des mesures protectionnistes américaines en 2025-2026, la question a pris un nouvel axe. Celui de savoir si l'ouverture au commerce international offrait autant de richesse que ce qu'elle laissait présager. De ce fait, ce travail donnera un début de réponse quant à la question suivante qui est : est-ce que les pays plus ouverts au commerce international sont plus riches ? Après une brève revue de littérature et une explication sur les outils pour la démarche, ce travail fera une collecte de données à partir de la base de données du World Development Indicators, disponible à partir de l'API de la Banque mondiale, dans un package dans R. Ensuite, il y aura des statistiques descriptives et une visualisation avant une discussion et la conclusion du travail.
+
+## Brève revue de littérature
+
+Au tout début, dans les années 1990, il y avait un consensus favorable à l'idée que l'ouverture au commerce était bénéfique. En effet, les institutions internationales (Banque mondiale, FMI, OCDE) indiquent que les économies qui s'ouvrent sur le monde surpassent celles qui choisissent le protectionnisme [@rodriguez_trade_2000]. @sachs_economic_1995 ont classé chaque pays comme « ouvert » ou « fermé » dans une étude qui analysait la période 1970-1989. Pour eux, un pays fermé se définit à partir du moment où l'un des cinq critères est confirmé : des tarifs moyens de plus de 40 %, des barrières non tarifaires sur plus de 40 % des importations, un système socialiste, un monopole d'État sur les exportations principales du pays ou une prime de plus de 20 % sur la devise sur le marché noir [@sachs_economic_1995]. Leur analyse a montré que les pays en développement ouverts, entre 1970 et 1989, ont obtenu une croissance de 4,49 % par an contre 0,69 % pour les pays fermés [@sachs_economic_1995]. Dans les pays développés, la conclusion est semblable avec 2,29 % pour les pays ouverts et 0,74 % dans les pays fermés [@sachs_economic_1995]. Leur conclusion est sans équivoque : l'ouverture favorise la croissance économique.
+
+Cependant, une corrélation entre commerce et revenu ne signifie pas quelle est la nature de la causalité. Par exemple, un pays fortuné peut commercer davantage parce qu'il est riche, et non l'inverse [@frankel_does_1999]. Pour isoler l'effet propre du commerce, @frankel_does_1999 ont trouvé une méthode basée sur la géographie qui évalue la distance entre les pays et les frontières communes, par exemple. Leur conclusion indique que le commerce est responsable de l'augmentation du revenu de 0,5 % à 2 % pour chaque point de pourcentage supplémentaire de commerce dans le PIB [@frankel_does_1999]. L'effet estimé de @frankel_does_1999 pointe vers la conclusion que la causalité inverse ne gonfle pas les résultats. Cette étude apporte une réponse à la question de causalité, mais elle sera contestée plus tard.
+
+D'un autre côté, les critiques ont réexaminé les grandes études du domaine, dont celles citées plus haut. @rodriguez_trade_2000 affirment que les mesures utilisées par les auteurs, comme les tarifs moyens ou les barrières non tarifaires, ne sont pas assez pour les lier significativement à la croissance. Les mêmes auteurs critiquent @sachs_economic_1995 en soulevant que deux des critères de leur modèle (la prime de la devise sur le marché noir ainsi que le monopole d'État sur les exportations) mesurent autre chose que la politique commerciale qu'ils étaient censés mesurer [@rodriguez_trade_2000]. Ils rajoutent aussi que l'indice développé par @sachs_economic_1995 est fortement corrélé à l'instabilité macroéconomique, à la faiblesse des institutions et à l'emplacement géographique, ce qui rend difficile d'en tirer de fortes conclusions [@rodriguez_trade_2000]. Ils remarquent aussi que si on ajoute les variables géographiques au travail de @frankel_does_1999, l'effet du commerce diminue nettement [@rodriguez_trade_2000]. Leur conclusion n'est pas que le commerce a un effet négatif, mais que le lien est moins solide entre commerce et richesse que ce que les études positives indiquent.
+
+Un problème revient souvent et est soulevé par d'autres auteurs. La mesure utilisée habituellement, le commerce en pourcentage du PIB nominal, n'est pas une bonne mesure. En effet, lorsque la productivité d'un pays augmente, le prix relatif des services augmente, ce qui gonfle *de facto* le PIB et, comme conséquence, cela peut faire baisser le ratio du commerce du pays [@alcala_trade_2004]. La mesure recommandée par certains auteurs est le commerce divisé par le PIB en parité de pouvoir d'achat [@alcala_trade_2004]. Cette mesure a permis aux auteurs de trouver un effet positif du commerce sur la productivité tout en considérant, aussi, la taille des pays, leur emplacement sur le globe et la qualité de leurs institutions [@alcala_trade_2004]. L'effet de taille signifie qu'un plus grand pays commerce moins avec l'étranger, car il a accès à un marché intérieur plus développé [@frankel_does_1999]. Pour terminer cette section, la littérature penche pour un lien positif entre le commerce international et la richesse. Ce qui reste débattu, ce sont la causalité et les mesures utilisées. Ce projet utilisera la mesure nominale, ce qui veut dire que les variables utilisées seront aux prix courants du marché, sauf le PIB par habitant, qui est en dollars constants.
+
+## Hypothèse
+
+La littérature étudiée pointe vers un lien positif entre l'ouverture au commerce international et la richesse [@frankel_does_1999; @sachs_economic_1995]. Donc, logiquement, l'hypothèse qui sera testée est que plus la part du commerce international est élevée dans le PIB d'un pays, plus son PIB par habitant sera élevé. Loin de prétendre vouloir établir un lien de causalité entre les valeurs comme @frankel_does_1999, ce travail testera par association les valeurs pour tester l'hypothèse établie une phrase plus haut, ce qui ne fermera pas le débat analysé dans la brève revue de littérature.
+
+## Outils utilisés pour l'introduction
+
+Tout d'abord, une fois le sujet établi, une brève recherche a été faite avec des mots-clés sur Google Scholar à l'aide de la recherche avancée en français ainsi qu'en anglais. Voici des exemples de mots-clés : « Commerce international, richesse, critique commerce international ». J'ai également cherché sous forme de question comme « Est-ce que le commerce accentue la richesse ? » En repérant le nombre de « Cité par », j'ai pu établir une petite littérature avec un papier critique. J'ai ensuite extrait les articles sur Sophia pour obtenir les accès requis et j'ai téléchargé les sources dans Zotero à l'aide de l'application de bureau ainsi que l'extension de fureteur sur Mozilla Firefox. En terminant, j'ai exporté les références en BibTeX pour l'intégration dans R Markdown.
+
+# 2. Collecte de données
+
+L'outil le plus important de ce projet est le package R WDI créé par Vincent Arel-Bundock [@arelbundock_wdi_2026]. Pour trouver les données pertinentes à ce travail, la base World Development Indicators sera interrogée. Elle fournira les données gratuites de la Banque mondiale sur un peu plus de 200 pays [@banquemondiale_wdi_2026]. Le package R interroge directement l'API de la Banque mondiale avec R sans autre téléchargement que l'installation du package dans Positron. Les deux indicateurs clés de ce travail seront le commerce en pourcentage du PIB (`NE.TRD.GNFS.ZS`) ainsi que le PIB par habitant en dollars US constants (`NY.GDP.PCAP.KD`). Le gros avantage de cet outil est que l'extraction se fera par un code, donc tout sera reproductible. Le code a été fait par Claude (IA), mais reste tout de même très simple et compréhensible pour un étudiant du cours POL-6078, car il a été conçu pour rester basique. Claude a aussi été utilisé pour trouver les codes des indicateurs que ce travail devait extraire (codes entre parenthèses). Le code est disponible dans le repo de ce projet sous le nom de `01_collecte.R`. Ce code est exécuté dans Positron avec le langage R. Une fois exécuté, il nettoie, à l'aide du package dplyr, et sauvegarde, à l'aide du package readr, les données directement dans le fichier `wdi_2019.csv` disponible dans le repo du projet. Le tout a été exécuté manuellement dans Positron et révisé humainement par l'auteur de ce travail.
+
+```{r collecte, eval = FALSE, code = readLines("code/01_collecte.R")}
+```
+
+Voici maintenant comment le code fonctionne. La démarche est tout de même très simple. Une fois exécuté, le script va interroger l'API de la base du World Development Indicators pour l'année 2019, pour ne pas récupérer des données polluées de la crise de COVID-19, et sauvegardera le fichier à l'endroit voulu. La collecte va récupérer les données de plus de 200 pays. En plus des indicateurs écrits plus haut, le pays, l'ISO 3C (code d'un pays à trois lettres), la région, les revenus (faible, intermédiaire et élevé) ainsi que l'année vont être relevés. Cependant, dans la liste récoltée, la base inclut aussi des territoires qui ne sont pas des États souverains comme Hong Kong. Une fois les données récupérées, l'API renvoie aussi des pays sans données ou des agrégats régionaux. Ceux-ci sont aussi nettoyés par le script par l'entremise de dplyr pour donner le résultat final de 182 pays.
+
+# 3. Analyse et visualisation
+
+```{r donnees}
+donnees <- read_csv("data/wdi_2019.csv")
+```
+
+## Statistiques descriptives
+
+Les données, que le script a extraites, sont composées de 182 pays comme mentionné précédemment. Le commerce médian de tous ces pays est d'environ 79 % du PIB et le PIB par habitant médian est d'environ 6 350 $. On peut observer une très grande dispersion dans les données générales. Le commerce varie de 23 % du PIB à 383 % du PIB. Le revenu par habitant est dans une fourchette d'environ 400 $ à 108 000 $ US.
+
+```{r descriptives}
+donnees |>
+  summarise(
+    `Nombre de pays`             = n(),
+    `Commerce (% PIB), médiane`  = median(commerce_pib),
+    `PIB/hab. ($), médiane`      = median(pib_hab)
+  ) |>
+  knitr::kable(digits = 0, format.args = list(big.mark = " "))
+```
+
+## Visualisation
+
+Une fois le graphique généré, la visualisation aide particulièrement bien à interpréter l'ensemble des indicateurs ensemble. Le graphique est un nuage de points où la couleur identifie la région de provenance des pays ainsi que d'une droite de régression. Pour mettre les pays à faible revenu sur la même échelle que les pays riches, le PIB par habitant est sur une échelle logarithmique.
+
+```{r graphique, fig.width = 9, fig.height = 6}
+graphique <- ggplot(donnees, aes(x = commerce_pib, y = pib_hab)) +
+  geom_point(aes(colour = region), alpha = 0.7, size = 2.5) +
+  geom_smooth(method = "lm", colour = "black", se = TRUE) +
+  scale_y_log10(labels = scales::label_dollar()) +
+  labs(
+    title    = "Ouverture commerciale et PIB par habitant, 2019",
+    x        = "Commerce (% du PIB)",
+    y        = "PIB par habitant (échelle logarithmique)",
+    colour   = "Région",
+    caption  = "Source : Banque mondiale, World Development Indicators"
+  ) +
+  theme_minimal()
+
+dir.create("graphique", showWarnings = FALSE)
+ggsave("graphique/nuage_commerce_pib.png", graphique, width = 9, height = 6)
+graphique
+```
+
+Le graphique nous montre une pente positive avec une forte dispersion. La plupart des pays d'Afrique subsaharienne sont regroupés en bas à gauche dans la catégorie des pays à faible revenu et à faible teneur commerciale. Ce qui est intéressant, c'est que les données nous montrent une division marquée entre des pays du groupe de l'Europe et de l'Asie centrale ainsi que du groupe de l'Est de l'Asie et du Pacifique, ce qui signifie un écart de revenu et de commerce entre des pays de ces mêmes régions. En effet, en Europe et Asie centrale, le commerce vacille de 38 % à 383 % du PIB et le revenu d'environ 1 100 $ à 108 000 $. En Asie de l'Est et Pacifique, l'écart est de 34 % à 354 % pour le commerce et d'environ 1 500 $ à 76 000 $ pour le revenu par habitant. Il y a aussi quelques cas extrêmes comme le Luxembourg, Hong Kong, Singapour et l'Irlande qui sont de petites économies ou des *hubs* financiers, ce qui illustre bien la thèse de l'effet de taille [@frankel_does_1999]. Au contraire, Djibouti se démarque des autres comme un pays qui commerce beaucoup, mais avec un faible revenu. La raison pourrait être que c'est un pays dans lequel ses ports servent de transit. Aussi, plusieurs pays riches ont des revenus conséquents, mais commercent peu, ce qui va aussi dans le sens de la thèse de l'effet de taille [@frankel_does_1999].
+
+## Corrélation
+
+Maintenant, pour vérifier l'hypothèse soulevée dans l'introduction, il sera nécessaire de faire un test de corrélation de Pearson entre le commerce et le logarithme du PIB par habitant. Le coefficient de corrélation donne 0,41, ce qui indique un lien positif modéré. L'intervalle de confiance est à 95 %, ce qui donne une fourchette de 0,28 à 0,52 pour le coefficient, et la valeur p est p < 0,001, ce qui signifie que le lien est statistiquement significatif. L'interprétation des résultats indique qu'en général, les pays qui commercent davantage sont plus riches. Par contre, il y a beaucoup d'exceptions comme le démontre le graphique. Donc, l'hypothèse est appuyée. Par contre, comme la littérature le dit, c'est seulement une association de deux indicateurs et non une preuve de causalité [@rodriguez_trade_2000].
+
+```{r correlation}
+test <- cor.test(donnees$commerce_pib, log(donnees$pib_hab))
+test
+```
+
+## Outils utilisés pour l'analyse et la visualisation
+
+Les outils utilisés dans cette section ont été étayés au cours de l'analyse, mais le topo sera fait ici. Le langage de programmation R et l'environnement Positron ont été indispensables à la confection de cette section. Ils ont tous les deux servi à exécuter les packages R nécessaires et à calculer les informations pertinentes de la corrélation avec la commande `cor.test()`. Les packages R utilisés dans cette section sont dplyr, pour le nettoyage des données directement dans le script de départ, mais aussi pour calculer les statistiques descriptives. Cela avait déjà été mentionné plus haut, mais il est important de le récrire. Aussi, ggplot2, exécuté dans Positron, a généré le graphique qui sert de visualisation pour ce projet [@wickham_ggplot2_2016]. Claude (IA) a contribué à faire le code pour générer le graphique dans Positron, mais selon la même règle qu'auparavant, le code a été analysé et révisé humainement et est facilement compréhensible pour quelqu'un ayant manipulé ggplot2.
+
+# 4. Discussion
+
+Trois principes ont inspiré le choix d'outil dans ce travail. Le premier est l'accessibilité. La grande majorité des outils utilisés dans ce travail sont gratuits ou sont fournis par l'Université Laval. Le deuxième principe est la reproductibilité. Il est primordial que les données et le script de ce projet soient vérifiables et reproductibles. Le troisième est la simplicité. Il était important de choisir des outils qui étaient à ma portée tout en ne perdant pas de rigueur. Chaque étape du cycle de la recherche a nécessité un choix d'outil en accord avec les trois principes décrits plus haut.
+
+## La recherche documentaire
+
+Pour la recherche documentaire, j'ai utilisé trois outils différents. Google Scholar fut l'un d'eux. Il a été utilisé, car il est gratuit et populaire. Le compteur « Cité par » permet un repérage rapide des articles qui font autorité dans le domaine souhaité. Cependant, son algorithme de classement est secret, ce qui limite la reproductibilité. C'est pour cette raison que des mots-clés ont été utilisés pour améliorer ce critère et permettre à d'autres d'avoir accès à mon parcours. Il a aussi été question de Sophia, l'outil de recherche de l'Université Laval. Il est nécessaire de l'utiliser pour consulter les articles payants. Pour référencer les sources, le choix a été simplement de prendre Zotero parce qu'il est gratuit et très accessible. Aussi, il est compatible avec R Markdown, ce qui facilite la tâche de citation des articles.
+
+## La collecte
+
+Le besoin à cette étape était d'obtenir des données fiables et gratuites. Pour cela, il y avait deux options : soit le package R WDI, soit la base de données de l'ONU, Comtrade. Pour sa simplicité à extraire les données et la compatibilité avec les autres outils, le package R WDI était l'option parfaite. Aussi, les données sont directement intégrées dans R, ce qui est un plus pour la compatibilité. Ce travail n'a pas utilisé le téléchargement simple d'un Excel sur le site de la Banque mondiale, car la méthode d'extraction des données n'aurait pas été aussi réplicable. C'est pour cette raison qu'un script dans R a été sélectionné.
+
+## L'analyse et la visualisation
+
+Pour cette section, le choix de R au lieu d'Excel s'est fait pour les mêmes critères que la section précédente. Avec R, chacune des étapes est exécutée à l'aide d'un script reproductible, alors que dans Excel, les étapes sont effectuées par des clics qui ne laissent aucune trace. Le langage R a été sélectionné à la place du langage Python, car c'est l'outil avec lequel le cours apprend le code et que c'est donc, *de facto*, le choix le plus simple. Sa très grande popularité en sciences sociales rendra aussi le code plus accessible pour les pairs. ggplot2 a été choisi, car il offre une flexibilité remarquable pour visualiser les données trouvées et, avec DataCamp, il est devenu accessible. Faisant tous les deux partie du tidyverse, il a été facile d'utiliser et d'intégrer dplyr dans le code grâce à sa compatibilité. Tous ces outils ont été réunis dans Positron qui a été choisi pour sa facilité d'utilisation et d'intégration des packages que ce projet a utilisés.
+
+## La rédaction et la diffusion
+
+Pour la rédaction, malgré l'apprentissage de LaTeX, Word a été utilisé. Étant un outil très simple et facile d'accès, il a été choisi pour son confort et par habitude bien qu'il soit payant et propriétaire comme outil. Comme demandé dans le cadre de ce projet, R Markdown réunit le texte, le code et les résultats dans un seul document. Cela aurait été un choix par défaut, car il offre une transparence et une facilité pour intégrer tous les outils ensemble et les diffuser sur un site web dans un projet commun. Tout cela sera possible grâce à GitHub qui rendra ce projet, sa base de données et son code publics pour la transparence et la réplicabilité. Il sera aussi nécessaire pour intégrer ce projet à un site web.
+
+## L'intelligence artificielle générative
+
+L'intelligence artificielle générative a été utilisée dans le cadre de ce projet. Le modèle utilisé a été celui d'Anthropic, soit Claude Opus 5.5 avec la puissance moyenne. Il a été utilisé pour la création du code pour collecter les données et pour générer le graphique. Aussi, il a été utile pour trouver les bons codes d'indicateurs dans la base de données de la Banque mondiale pour faciliter le travail et corriger l'ensemble du travail. Le rôle de l'auteur a été de faire la recherche des sources et d'en faire la lecture, d'exécuter et de vérifier les résultats du code et du graphique pour s'assurer de l'exactitude de la démarche et d'analyser et de rédiger complètement ce projet. L'intelligence artificielle générative fait gagner énormément de temps et a permis, aussi, de rendre la programmation et la collecte de données plus accessibles. Cependant, elle peut se tromper, ce qui nécessite une vérification constante de chaque génération demandée. Il est parfaitement recevable de dire qu'une IA n'est pas transparente ni réplicable. Par contre, le code qu'elle génère est, lui, transparent et réplicable.
+
+# Conclusion
+
+En conclusion, les pays plus ouverts au commerce sont-ils plus riches ? Les résultats indiquent un lien positif modéré entre le commerce et la richesse d'un pays, ce qui vient appuyer l'hypothèse écrite plus haut. Ceci est seulement une association et non une cause comme dit précédemment. Il a été intéressant de mettre en pratique les outils appris dans le cadre de ce cours et de pouvoir les mettre dans un projet comme celui-ci.
+
+# Références
+
+<div id="refs"></div>
